@@ -1,0 +1,17 @@
+---
+title: "04. 目录结构与路由取舍"
+subtitle: "_quarto.yml 侧边栏编排、project.render 白名单与 .qmd 路径重写"
+description: "检验 Quarto Website 模式下多级嵌套子目录、project.render 屏蔽 README.md 与显式/自动侧边栏的工程权衡。"
+---
+
+本章节在 `04-directory/` 下保留与母版一致的多级嵌套子目录 `nested/`，用于检验同一套物理文档树在派生到 **Quarto Website** 时的结构特征与工程权衡：
+
+1. **后缀契约（`.md` → `.qmd`）**：Quarto 虽亦能直接渲染普通 `.md`，但惯例统一采用 `.qmd`（Quarto Markdown）后缀以激活完整跨文档引用与代码单元特性；文档内部直接使用相对源码链接 `./nested/01-order-and-url.qmd`，Quarto 在编译期自动将其重写为目标 `.html` 路由。
+2. **`project.render` 精确白名单屏蔽仓库 `README.md`**：若不加约束，Quarto Website 默认会扫描仓库根目录下所有 `.md` / `.qmd` 文件并把工程说明 `README.md` 也编译进 `_site/README.html`。在 `_quarto.yml` 中声明 `project.render: ["index.qmd", ..., "04-directory/**/*.qmd"]` 即可优雅隔离仓库说明文件与站点正文。
+3. **相对路径 `site_libs/` 免硬编码 `basePath`**：Quarto 生成的页面按自身目录深度自动计算 `site_libs/` 相对引用路径（根页面使用 `site_libs/...`，两层深子页自动生成 `../../site_libs/...`），使 `_site/` 挂载在任意子路径（如 `/quarto/`）下均开箱即用。
+4. **侧边栏 `contents` 显式编排 vs `auto` 通配**：`_quarto.yml` 既支持 `contents: auto` 按文件树自动成栏，也支持显式声明 `section: "04. 目录结构与路由取舍"` 绑定 `href: 04-directory/index.qmd` 与嵌套子页，兼顾中文分组命名与顺序可控。
+
+## 嵌套子文档入口
+
+- [进入子文档 A：排序前缀与 URL 纯净度权衡](./nested/01-order-and-url.qmd)
+- [进入子文档 B：多级子目录与侧边栏同步机制](./nested/02-sidebar-sync.qmd)

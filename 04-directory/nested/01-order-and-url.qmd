@@ -1,0 +1,8 @@
+---
+title: "嵌套子页 A：排序前缀与 URL 纯净度权衡"
+---
+
+在母版目录 `docs/04-directory/nested/` 中，文件名使用 `01-order-and-url.md` 以保证在 Git 与代码编辑器中按阅读先后顺序排列。派生至 Quarto 后，文件保留物理排序前缀 `01-order-and-url.qmd`，默认输出为平铺 `.html` 路由（`/quarto/04-directory/nested/01-order-and-url.html`），且文内相对链接（`../index.qmd`、`./02-sidebar-sync.qmd`）在构建期会被 Pandoc 链接解析器自动安全重写为 `.html` 目标地址并执行断链检查。
+
+- [返回上级《04. 目录结构与路由取舍》](../index.qmd)
+- [下一篇：《嵌套子页 B：多级子目录与侧边栏同步机制》](./02-sidebar-sync.qmd)

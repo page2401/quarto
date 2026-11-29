@@ -1,0 +1,113 @@
+---
+title: "05. 高阶代码块与语法高亮"
+subtitle: "Pandoc Skylighting 静态着色、filename 标题栏、Code Annotations 与 .panel-tabset"
+description: "实测 Quarto 1.11 + Pandoc 3.10 Skylighting 引擎：代码块文件名栏、#lst-* 交叉引用、行高亮与悬浮批注、Diff 对比及多语言标签页。"
+---
+
+技术文档中超过 40% 的篇幅由代码块构成，但标准 CommonMark / GitHub Flavored Markdown **仅定义了围栏语言标识（```` ```ts ````）**。派生至 **Quarto (`1.11.9`) + Pandoc (`3.10.0`)** 后，底层由 Haskell 编写的 **Skylighting** 词法分析器在编译期直出零运行时 JS 的静态语义标签，并原生提供 `filename="..."` 标题栏、`#lst-*` 代码清单交叉引用、**交互式行内代码批注（Code Annotations）**以及 `:::{.panel-tabset}` 多语言分组。
+
+## 1. 代码块文件名标题栏与清单交叉引用（`filename` + `#lst-*`）
+
+Quarto 原生支持在属性花括号中声明 `filename="scripts/resolve-route.ts"` 生成带图标的文件名标题栏，并可通过 `#lst-resolve-route` 与 `lst-cap` 将代码块纳入全站编号清单（如正文中直接引用 @lst-resolve-route）：
+
+```{.ts #lst-resolve-route lst-cap="子站静态路由归一化解析器（resolveRoute / formatDocRoute）" filename="scripts/resolve-route.ts" code-line-numbers="true"}
+export interface RouteContext {
+  basePath: string
+  slug: string
+  cleanUrls: boolean
+}
+
+export function resolveRoute(ctx: RouteContext): string {
+  return formatDocRoute(ctx)
+}
+
+export function formatDocRoute(ctx: RouteContext): string {
+  const prefix = ctx.basePath.endsWith('/') ? ctx.basePath : `${ctx.basePath}/`
+  const normalized = ctx.slug.replace(/^\/+|\/+$/g, '')
+  if (!normalized || normalized === 'index') return prefix
+  return ctx.cleanUrls ? `${prefix}${normalized}/` : `${prefix}${normalized}.html`
+}
+```
+
+## 2. 关键行聚焦与交互式代码批注（Line Highlighting & Code Annotations）
+
+当需要在长配置中引导读者注意第 `3` 行与第 `7–9` 行（如 `strictZeroCdn` 与 `.nojekyll` 发布约束）时，Quarto 除了支持基于 Skylighting 行节点的静态高亮背景外，还独创了可读性极佳的 **Code Annotations（尾注 `<1>` / `<2>` 悬浮气泡批注）**——将鼠标悬停在代码右侧圆圈序号上即可弹出结构化原理解释：
+
+```{.json .hl-json-3-7-9 filename="bench.config.json" code-line-numbers="true"}
+{
+  "id": "ssg-benchmark",
+  "routeStyle": "html", // <1>
+  "strictZeroCdn": true,
+  "publish": ".nojekyll",
+  "markdown": {
+    "mathEngine": "katex", // <2>
+    "diagramEngine": "mermaid", // <2>
+    "lineHighlight": true, // <2>
+    "codeTransformers": ["diff", "focus"]
+  }
+}
+```
+1. Quarto Website 默认输出平铺 `.html` 静态文件，并在发布至 GitHub Pages `page` 孤儿分支时写入 `.nojekyll`（`nojekyll`）以放行下划线开头的 `site_libs` 资源目录。
+2. 第 `7–9` 行核心渲染管线配置：在 `strictZeroCdn` 约束下锁定本地 KaTeX 与内置 Mermaid 静态资产。
+
+## 3. 代码增删对比着色（Skylighting `diff` 词法着色）
+
+标准 GFM 使用独立的 `diff` 语言标识表达补丁增删；Pandoc Skylighting 内置 `diff.xml` 语法定义，配合 `filename` 属性即可在亮暗双主题下输出清晰的文件补丁视图：
+
+```{.diff filename="scripts/mount-subsite.patch" code-line-numbers="false"}
+ export function mountSubsite(baseDir: string, subPath: string): string | null {
+-  const cleanRel = decodeURIComponent(subPath).replace(/\.\./g, '')
+-  return `${baseDir}/${cleanRel}`
++  const resolvedBase = path.resolve(baseDir)
++  const target = path.resolve(resolvedBase, decodeURIComponent(subPath).replace(/^\/+/, ''))
++  return target.startsWith(`${resolvedBase}${path.sep}`) ? target : null
+ }
+```
+
+## 4. 多语言运行时命令组（`:::{.panel-tabset}`）
+
+不同于 MDX 框架必须手写 `import { Tabs } from ...` 组件，Quarto 原生内置 `:::{.panel-tabset group="runtime"}` 围栏容器——容器内的所有三级/四级标题会自动转化为无障碍 Bootstrap Tabs，且声明相同 `group` 属性的标签组可在全站跨页面记忆用户的语言偏好：
+
+:::{.panel-tabset group="runtime"}
+
+### Node.js (`package.json`)
+
+```bash
+npm ci && npm run build
+```
+
+### Deno 2 (`deno.json`)
+
+```bash
+deno task build
+```
+
+### Python (`requirements.txt`)
+
+```bash
+pip install -r requirements.txt && sphinx-build -b dirhtml . _build/dirhtml
+```
+
+### Ruby (`Gemfile`)
+
+```bash
+bundle install && bundle exec jekyll build
+```
+
+### Quarto CLI (`_quarto.yml`)
+
+```bash
+quarto render && touch _site/.nojekyll
+```
+
+:::
+
+## 5. 五大底层高亮引擎能力对照小结
+
+| 高亮引擎代表 | 典型采用框架 | 构建期零运行时 JS | 原生行号 / 行高亮 | 保留词法着色的 Diff |
+| :--- | :--- | :--- | :--- | :--- |
+| **Shiki / Expressive Code** | VitePress、Starlight、Fumadocs、Nextra、Rspress、Nuxt、Quartz | ✅ 纯静态内联样式 | ✅ `{1,3-5}` / `[!code highlight]` | ✅ `// [!code ++]` |
+| **Skylighting (KDE XML)** | **Quarto**、Pandoc 学术出版栈 | ✅ Haskell 编译期直出 | ✅ `code-line-numbers` + **原生 `<1>` 悬浮批注** | ⚠️ 标准 `diff` 块红绿 |
+| **Prism.js** | Docusaurus、VuePress、Eleventy (plugin)、Gatsby | ✅ 静态 Token 类名 | ✅ `{1,3-5}` / 魔法注释 | ⚠️ 需配 diff-highlight 插件 |
+| **Pygments / Rouge** | MkDocs Material、Sphinx、Pelican、Jekyll | ✅ Python/Ruby 编译直出 | ✅ `hl_lines` / `emphasize-lines` | ⚠️ 仅标准 `diff` 块红绿 |
+| **Chroma / Giallo / hljs** | Hugo (Go Chroma)、Zola (Rust Giallo)、mdBook (hljs) | ✅ (mdBook 为客户端 hljs) | ✅ Hugo/Zola 原生 `hl_lines` | ⚠️ 仅标准 `diff` 块红绿 |

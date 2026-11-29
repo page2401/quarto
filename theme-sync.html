@@ -1,0 +1,40 @@
+<script>
+(function () {
+  function syncWorkbenchTheme() {
+    var root = document.documentElement;
+    var wantDark =
+      root.classList.contains("dark") ||
+      root.getAttribute("data-theme") === "dark" ||
+      root.getAttribute("data-bs-theme") === "dark";
+    var wantLight =
+      root.getAttribute("data-theme") === "light" ||
+      root.getAttribute("data-bs-theme") === "light";
+    if (!wantDark && !wantLight) return;
+    var isDark = document.body && document.body.classList.contains("quarto-dark");
+    if ((wantDark && !isDark) || (wantLight && isDark)) {
+      if (typeof window.quartoToggleColorScheme === "function") {
+        window.quartoToggleColorScheme();
+      }
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", syncWorkbenchTheme);
+  } else {
+    syncWorkbenchTheme();
+  }
+
+  new MutationObserver(syncWorkbenchTheme).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["class", "data-theme", "data-bs-theme"]
+  });
+
+  window.addEventListener("message", function (e) {
+    if (!e || !e.data) return;
+    var theme = e.data.theme || (e.data.type === "set-theme" && e.data.value);
+    if (theme === "dark" || theme === "light") {
+      document.documentElement.setAttribute("data-theme", theme);
+    }
+  });
+})();
+</script>

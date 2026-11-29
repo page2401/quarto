@@ -1,0 +1,79 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - index.qmd
+    - 01-annotations.qmd
+    - 02-diagrams.qmd
+    - 03-math.qmd
+    - 04-directory/**/*.qmd
+    - 05-code-blocks.qmd
+  resources:
+    - vendor/**
+
+website:
+  title: "Quarto 1.11 基准实测子站"
+  site-url: "https://page.2401.xyz/quarto"
+  repo-url: "https://github.com/page2401/quarto"
+  search:
+    location: navbar
+    type: overlay
+  navbar:
+    title: "Quarto 1.11 基准实测"
+    left:
+      - text: "00. 概览"
+        href: index.qmd
+      - text: "01. 标注"
+        href: 01-annotations.qmd
+      - text: "02. 图表"
+        href: 02-diagrams.qmd
+      - text: "03. 公式"
+        href: 03-math.qmd
+      - text: "04. 目录"
+        href: 04-directory/index.qmd
+      - text: "05. 代码"
+        href: 05-code-blocks.qmd
+    right:
+      - text: "返回对比总站"
+        href: "https://page.2401.xyz/"
+      - icon: github
+        href: "https://github.com/page2401/quarto"
+        aria-label: GitHub
+  sidebar:
+    style: "docked"
+    search: true
+    contents:
+      - index.qmd
+      - 01-annotations.qmd
+      - 02-diagrams.qmd
+      - 03-math.qmd
+      - section: "04. 目录结构与路由取舍"
+        href: 04-directory/index.qmd
+        contents:
+          - 04-directory/nested/01-order-and-url.qmd
+          - 04-directory/nested/02-sidebar-sync.qmd
+      - 05-code-blocks.qmd
+
+format:
+  html:
+    from: markdown+alerts
+    lang: zh-CN
+    theme:
+      light:
+        - cosmo
+        - custom.scss
+      dark:
+        - darkly
+        - custom.scss
+    toc: true
+    toc-depth: 3
+    code-copy: true
+    code-line-numbers: true
+    code-annotations: hover
+    html-math-method:
+      method: katex
+      url: /vendor/katex/
+    mermaid:
+      theme: neutral
+    include-after-body:
+      - theme-sync.html

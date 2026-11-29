@@ -1,0 +1,8 @@
+---
+title: "嵌套子页 B：多级子目录与侧边栏同步机制"
+---
+
+在纯 Markdown 母版仓库中，新增一篇子目录文档无需修改任何外部配置文件；派生到 Quarto Website 后，开发者可在两种侧边栏策略间自由取舍：若启用 `sidebar: contents: auto`，新增 `.qmd` 会按文件名排序自动入栏（零配置维护，但目录分组名需依赖目录内 `index.qmd` 的 `title`）；若采用本子站当前的显式 `section` + `contents` 列表，则可精细控制任意层级的中文导航文案与阅读次序，无需在文档目录内散落额外的 `_category_.json` 或 `_sidebar.md` 控制文件。
+
+- [返回上一篇：《嵌套子页 A：排序前缀与 URL 纯净度权衡》](./01-order-and-url.qmd)
+- [返回上级《04. 目录结构与路由取舍》](../index.qmd)

@@ -1,0 +1,82 @@
+---
+title: "02. 流程图与时序图"
+subtitle: "Quarto 原生 {mermaid} 单元、%%| 图注指令与本地离线渲染"
+description: "实测 Quarto 1.11 内置 Mermaid 11.12.0 编译器：原生 ```{mermaid} 代码单元、图编号交叉引用与零 CDN 静态打包。"
+---
+
+在绝大多数静态网站生成器中，Mermaid 图表需要手动安装第三方插件或自行引入客户端脚本；而 **Quarto 将 ```` ```{mermaid} ```` 作为一等公民的原生可执行图表单元**——构建时无需联网请求任何外部 CDN，自动将内嵌的 `mermaid.min.js`（`11.12.0`）输出至本地 `site_libs/quarto-diagram/`，并支持通过 `%%| label: fig-*` 与 `%%| fig-cap:` 纳入全站学术图表编号体系（参见 @fig-arch、@fig-pipeline 与 @fig-state）。
+
+## 1. 复杂子图与架构流程图（`flowchart TD`）
+
+测试中文节点标签、子图嵌套（`subgraph`）、虚线边与条件分支（支持 `@fig-arch` 自动生成图序引用）：
+
+```{mermaid}
+%%| label: fig-arch
+%%| fig-cap: "主仓库 GFM 母版与各独立派生子仓库双分支发布拓扑"
+flowchart TD
+    subgraph MainRepo["主仓库 page2401.github.io"]
+        Master["母版 docs/*.md (Pure GFM)"]
+        SubPtr["Git Submodule 指针 (sites/*)"]
+        Workbench["对比工作台源码 (main)"]
+    end
+
+    subgraph SubRepo["各独立派生子仓库 (sites/<id>)"]
+        SrcBranch["main 分支: 框架配置 + 派生适配版 *.qmd"]
+        Actions{"GitHub Actions 构建"}
+        PageBranch["page 孤儿分支: 纯静态产物 + .nojekyll"]
+        SrcBranch --> Actions
+        Actions -->|"自动构建发布"| PageBranch
+    end
+
+    Master -.->|"按各框架方言派生"| SrcBranch
+    SubPtr -.->|"跟踪 main 分支"| SrcBranch
+    Workbench -->|"对比母版与各派生版差异"| Portal["https://page.2401.xyz/"]
+    PageBranch -->|"GitHub Organization Pages"| SubSite["https://page.2401.xyz/quarto/"]
+```
+
+## 2. 编译管线交互时序图（`sequenceDiagram`）
+
+测试多参与者生命线、`alt` 分支块及激活框（`activate`/`deactivate`，对应 @fig-pipeline）：
+
+```{mermaid}
+%%| label: fig-pipeline
+%%| fig-cap: "编译型 SSG 与运行时文档引擎 CI 发布管线对比"
+sequenceDiagram
+    autonumber
+    actor Author as 文档作者
+    participant Master as 主仓母版 docs/*.md
+    participant SubGit as 子模块 main 分支
+    participant CI as GitHub Actions (Quarto 1.11.9)
+    participant Pages as GitHub Pages (page 分支)
+
+    Author->>Master: 编写标准 GFM 基准母版
+    Master->>SubGit: 派生适配特定 SSG 版本语法 (.qmd)
+    SubGit->>CI: 触发 deploy-page.yml 工作流
+    activate CI
+    alt 编译型 SSG (Quarto / VitePress / Starlight)
+        CI->>CI: 预编译静态 HTML + 公式 + 图表挂载点
+    else 运行时引擎 (Docsify v4 / v5)
+        CI->>CI: 组装原始 *.md + _sidebar.md + 锁定版本 vendor
+    end
+    CI->>Pages: force_orphan 推送至孤儿分支 page
+    deactivate CI
+    Pages-->>Author: 同源子路径 /quarto/ 即刻生效
+```
+
+## 3. 子模块同步状态机（`stateDiagram-v2`）
+
+测试状态机语法与状态迁移说明标签（对应 @fig-state）：
+
+```{mermaid}
+%%| label: fig-state
+%%| fig-cap: "母版更新触发子模块同步与双分支收敛状态机"
+stateDiagram-v2
+    [*] --> MasterEdited: 更新主仓母版 docs/*.md
+    MasterEdited --> SubmoduleDerived: 同步派生适配至各子模块 *.qmd
+    SubmoduleDerived --> SubmodulePushed: 子模块 commit & push origin main
+    SubmodulePushed --> PageDeploying: 子仓库 Actions 自动更新 page 分支
+    SubmodulePushed --> MainRepoUpdated: 主仓库更新子模块指针并构建对比数据
+    PageDeploying --> LiveSynced: 线上渲染与母版源码差异视图全部就绪
+    MainRepoUpdated --> LiveSynced: 计算相对母版改动行数完成
+    LiveSynced --> [*]
+```
