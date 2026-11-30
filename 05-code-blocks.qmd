@@ -102,7 +102,15 @@ quarto render && touch _site/.nojekyll
 
 :::
 
-## 5. 五大底层高亮引擎能力对照小结
+## 5. Quarto 科研出版特色：原生 `.ipynb` 挂载与 `{{< embed >}}` 跨文档单元格引用
+
+与 Jupyter Book v2 的 `:::{embed}` 遥相呼应，Quarto 原生无需启动内核即可直接渲染保存有 `outputs` 的 [gaussian-lab.ipynb](notebooks/gaussian-lab.ipynb) 完整笔记本章节，并内置 **`{{< embed path.ipynb#label echo=true >}}`** 短代码，将指定计算单元的代码折叠框（`code-fold: true`）、DataFrame 误差收敛表与内联 `<svg>` 高斯曲线直接编排进 `.qmd` 学术手稿：
+
+{{< embed notebooks/gaussian-lab.ipynb#tbl-quadrature echo=true >}}
+
+{{< embed notebooks/gaussian-lab.ipynb#fig-gaussian-curve echo=true >}}
+
+## 6. 五大底层高亮引擎能力对照小结
 
 | 高亮引擎代表 | 典型采用框架 | 构建期零运行时 JS | 原生行号 / 行高亮 | 保留词法着色的 Diff |
 | :--- | :--- | :--- | :--- | :--- |

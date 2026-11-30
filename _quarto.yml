@@ -8,6 +8,7 @@ project:
     - 03-math.qmd
     - 04-directory/**/*.qmd
     - 05-code-blocks.qmd
+    - notebooks/gaussian-lab.ipynb
   resources:
     - vendor/**
 
@@ -33,6 +34,8 @@ website:
         href: 04-directory/index.qmd
       - text: "05. 代码"
         href: 05-code-blocks.qmd
+      - text: "Notebook"
+        href: notebooks/gaussian-lab.ipynb
     right:
       - text: "返回对比总站"
         href: "https://page.2401.xyz/"
@@ -52,7 +55,10 @@ website:
         contents:
           - 04-directory/nested/01-order-and-url.qmd
           - 04-directory/nested/02-sidebar-sync.qmd
-      - 05-code-blocks.qmd
+      - section: "05. 代码块与 Jupyter 笔记本"
+        href: 05-code-blocks.qmd
+        contents:
+          - notebooks/gaussian-lab.ipynb
 
 format:
   html:
