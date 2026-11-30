@@ -1,0 +1,346 @@
+[
+  {
+    "objectID": "notebooks/gaussian-lab.html",
+    "href": "notebooks/gaussian-lab.html",
+    "title": "Jupyter 计算笔记本实测：高斯积分收敛性与矢量绘图 (gaussian-lab.ipynb)",
+    "section": "",
+    "text": "本 .ipynb 笔记本与 03-math 高斯积分章节同源，直接验证 Jupyter Notebook 原生单元格渲染：包含 :tags: [hide-input] 可折叠输入源码、stdout 终端输出流、DataFrame 风格富 HTML 误差收敛表（#tbl-quadrature）以及零外部依赖的内联 &lt;svg&gt; 密度曲线（#fig-gaussian-curve）。\n\n\n代码\nimport math\nfrom IPython.display import HTML, display\n\nexact = math.sqrt(math.pi)\na, b = -4.0, 4.0\nrows = []\nfor n in (8, 12, 16, 32):\n    dx = (b - a) / n\n    approx = sum(math.exp(-((a + (i + 0.5) * dx) ** 2)) * dx for i in range(n))\n    rows.append((n, dx, approx, abs(approx - exact)))\n\nprint(f'Exact Gaussian integral sqrt(pi) = {exact:.10f}')\ndisplay(HTML(render_quadrature_table(rows)))\n\n\nExact Gaussian integral sqrt(pi) = 1.7724538509\n\n\n\n\n表 1: 中点黎曼和逼近高斯积分 ∫_{-4}^{4} exp(-x^2) dx 的超指数收敛实测表\n\n\n\n\n\n\n\n网格步数 N\n步长 Δx\n中点黎曼积分近似值\n绝对误差 |I_N - √π|\n\n\n\n\n8\n1.0000\n1.7722704938\n1.83e-04\n\n\n12\n0.6667\n1.7724538408\n1.02e-08\n\n\n16\n0.5000\n1.7724538364\n1.45e-08\n\n\n32\n0.2500\n1.7724538278\n2.31e-08\n\n\n\n\n\n\n\n\n\n\nimport math\nfrom IPython.display import SVG, display\n\nxs = [-3.2 + 6.4 * i / 128 for i in range(129)]\nys = [math.exp(-(x * x)) for x in xs]\ndisplay(SVG(render_gaussian_svg(xs, ys)))\n\n\n\n\n\n\n\n图 1: 高斯核函数 f(x) = exp(-x^2) 曲线与 √π 积分面积内联 SVG 渲染输出",
+    "crumbs": [
+      "00. 概览",
+      "05. 代码块与 Jupyter 笔记本",
+      "Jupyter 计算笔记本实测：高斯积分收敛性与矢量绘图 (`gaussian-lab.ipynb`)"
+    ]
+  },
+  {
+    "objectID": "04-directory/nested/02-sidebar-sync.html",
+    "href": "04-directory/nested/02-sidebar-sync.html",
+    "title": "嵌套子页 B：多级子目录与侧边栏同步机制",
+    "section": "",
+    "text": "在纯 Markdown 母版仓库中，新增一篇子目录文档无需修改任何外部配置文件；派生到 Quarto Website 后，开发者可在两种侧边栏策略间自由取舍：若启用 sidebar: contents: auto，新增 .qmd 会按文件名排序自动入栏（零配置维护，但目录分组名需依赖目录内 index.qmd 的 title）；若采用本子站当前的显式 section + contents 列表，则可精细控制任意层级的中文导航文案与阅读次序，无需在文档目录内散落额外的 _category_.json 或 _sidebar.md 控制文件。\n\n返回上一篇：《嵌套子页 A：排序前缀与 URL 纯净度权衡》\n返回上级《04. 目录结构与路由取舍》",
+    "crumbs": [
+      "00. 概览",
+      "04. 目录结构与路由取舍",
+      "嵌套子页 B：多级子目录与侧边栏同步机制"
+    ]
+  },
+  {
+    "objectID": "04-directory/index.html",
+    "href": "04-directory/index.html",
+    "title": "04. 目录结构与路由取舍",
+    "section": "",
+    "text": "本章节在 04-directory/ 下保留与母版一致的多级嵌套子目录 nested/，用于检验同一套物理文档树在派生到 Quarto Website 时的结构特征与工程权衡：",
+    "crumbs": [
+      "00. 概览",
+      "04. 目录结构与路由取舍"
+    ]
+  },
+  {
+    "objectID": "04-directory/index.html#嵌套子文档入口",
+    "href": "04-directory/index.html#嵌套子文档入口",
+    "title": "04. 目录结构与路由取舍",
+    "section": "嵌套子文档入口",
+    "text": "嵌套子文档入口\n\n进入子文档 A：排序前缀与 URL 纯净度权衡\n进入子文档 B：多级子目录与侧边栏同步机制",
+    "crumbs": [
+      "00. 概览",
+      "04. 目录结构与路由取舍"
+    ]
+  },
+  {
+    "objectID": "02-diagrams.html",
+    "href": "02-diagrams.html",
+    "title": "02. 流程图与时序图",
+    "section": "",
+    "text": "在绝大多数静态网站生成器中，Mermaid 图表需要手动安装第三方插件或自行引入客户端脚本；而 Quarto 将 ```{mermaid} 作为一等公民的原生可执行图表单元——构建时无需联网请求任何外部 CDN，自动将内嵌的 mermaid.min.js（11.12.0）输出至本地 site_libs/quarto-diagram/，并支持通过 %%| label: fig-* 与 %%| fig-cap: 纳入全站学术图表编号体系（参见 图 1、图 2 与 图 3）。",
+    "crumbs": [
+      "00. 概览",
+      "02. 流程图与时序图"
+    ]
+  },
+  {
+    "objectID": "02-diagrams.html#复杂子图与架构流程图flowchart-td",
+    "href": "02-diagrams.html#复杂子图与架构流程图flowchart-td",
+    "title": "02. 流程图与时序图",
+    "section": "1. 复杂子图与架构流程图（flowchart TD）",
+    "text": "1. 复杂子图与架构流程图（flowchart TD）\n测试中文节点标签、子图嵌套（subgraph）、虚线边与条件分支（支持 @fig-arch 自动生成图序引用）：\n\n\n\n\n\n\n\nflowchart TD\n    subgraph MainRepo[\"主仓库 page2401.github.io\"]\n        Master[\"母版 docs/*.md (Pure GFM)\"]\n        SubPtr[\"Git Submodule 指针 (sites/*)\"]\n        Workbench[\"对比工作台源码 (main)\"]\n    end\n\n    subgraph SubRepo[\"各独立派生子仓库 (sites/&lt;id&gt;)\"]\n        SrcBranch[\"main 分支: 框架配置 + 派生适配版 *.qmd\"]\n        Actions{\"GitHub Actions 构建\"}\n        PageBranch[\"page 孤儿分支: 纯静态产物 + .nojekyll\"]\n        SrcBranch --&gt; Actions\n        Actions --&gt;|\"自动构建发布\"| PageBranch\n    end\n\n    Master -.-&gt;|\"按各框架方言派生\"| SrcBranch\n    SubPtr -.-&gt;|\"跟踪 main 分支\"| SrcBranch\n    Workbench --&gt;|\"对比母版与各派生版差异\"| Portal[\"https://page.2401.xyz/\"]\n    PageBranch --&gt;|\"GitHub Organization Pages\"| SubSite[\"https://page.2401.xyz/quarto/\"]\n\n\n\n\n图 1: 主仓库 GFM 母版与各独立派生子仓库双分支发布拓扑",
+    "crumbs": [
+      "00. 概览",
+      "02. 流程图与时序图"
+    ]
+  },
+  {
+    "objectID": "02-diagrams.html#编译管线交互时序图sequencediagram",
+    "href": "02-diagrams.html#编译管线交互时序图sequencediagram",
+    "title": "02. 流程图与时序图",
+    "section": "2. 编译管线交互时序图（sequenceDiagram）",
+    "text": "2. 编译管线交互时序图（sequenceDiagram）\n测试多参与者生命线、alt 分支块及激活框（activate/deactivate，对应 图 2）：\n\n\n\n\n\n\n\nsequenceDiagram\n    autonumber\n    actor Author as 文档作者\n    participant Master as 主仓母版 docs/*.md\n    participant SubGit as 子模块 main 分支\n    participant CI as GitHub Actions (Quarto 1.11.9)\n    participant Pages as GitHub Pages (page 分支)\n\n    Author-&gt;&gt;Master: 编写标准 GFM 基准母版\n    Master-&gt;&gt;SubGit: 派生适配特定 SSG 版本语法 (.qmd)\n    SubGit-&gt;&gt;CI: 触发 deploy-page.yml 工作流\n    activate CI\n    alt 编译型 SSG (Quarto / VitePress / Starlight)\n        CI-&gt;&gt;CI: 预编译静态 HTML + 公式 + 图表挂载点\n    else 运行时引擎 (Docsify v4 / v5)\n        CI-&gt;&gt;CI: 组装原始 *.md + _sidebar.md + 锁定版本 vendor\n    end\n    CI-&gt;&gt;Pages: force_orphan 推送至孤儿分支 page\n    deactivate CI\n    Pages--&gt;&gt;Author: 同源子路径 /quarto/ 即刻生效\n\n\n\n\n图 2: 编译型 SSG 与运行时文档引擎 CI 发布管线对比",
+    "crumbs": [
+      "00. 概览",
+      "02. 流程图与时序图"
+    ]
+  },
+  {
+    "objectID": "02-diagrams.html#子模块同步状态机statediagram-v2",
+    "href": "02-diagrams.html#子模块同步状态机statediagram-v2",
+    "title": "02. 流程图与时序图",
+    "section": "3. 子模块同步状态机（stateDiagram-v2）",
+    "text": "3. 子模块同步状态机（stateDiagram-v2）\n测试状态机语法与状态迁移说明标签（对应 图 3）：\n\n\n\n\n\n\n\nstateDiagram-v2\n    [*] --&gt; MasterEdited: 更新主仓母版 docs/*.md\n    MasterEdited --&gt; SubmoduleDerived: 同步派生适配至各子模块 *.qmd\n    SubmoduleDerived --&gt; SubmodulePushed: 子模块 commit & push origin main\n    SubmodulePushed --&gt; PageDeploying: 子仓库 Actions 自动更新 page 分支\n    SubmodulePushed --&gt; MainRepoUpdated: 主仓库更新子模块指针并构建对比数据\n    PageDeploying --&gt; LiveSynced: 线上渲染与母版源码差异视图全部就绪\n    MainRepoUpdated --&gt; LiveSynced: 计算相对母版改动行数完成\n    LiveSynced --&gt; [*]\n\n\n\n\n图 3: 母版更新触发子模块同步与双分支收敛状态机",
+    "crumbs": [
+      "00. 概览",
+      "02. 流程图与时序图"
+    ]
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "00. 概览与版本档案 (Quarto)",
+    "section": "",
+    "text": "本子站（sites/quarto）由 page2401.github.io/docs/ 标准 GFM 母版派生适配至 Posit 下一代多语言科学出版系统 Quarto (1.11.9)。作为 R Markdown 的现代继任者与 Jupyter / Knitr / Observable 生态的大一统编译器，Quarto 底层建立在 Pandoc (3.10.0) 抽象语法树（AST）+ 内置 Deno (2.9.8) 与 Lua 5.4 过滤器管线 之上，支持同一套 .qmd 源码同时编译输出响应式网站、学术论文 PDF/Typst、Word 与 Reveal.js 幻灯片。",
+    "crumbs": [
+      "00. 概览",
+      "00. 概览与版本档案 (Quarto)"
+    ]
+  },
+  {
+    "objectID": "index.html#跨语言科学出版引擎基准概览",
+    "href": "index.html#跨语言科学出版引擎基准概览",
+    "title": "00. 概览与版本档案 (Quarto)",
+    "section": "",
+    "text": "本子站（sites/quarto）由 page2401.github.io/docs/ 标准 GFM 母版派生适配至 Posit 下一代多语言科学出版系统 Quarto (1.11.9)。作为 R Markdown 的现代继任者与 Jupyter / Knitr / Observable 生态的大一统编译器，Quarto 底层建立在 Pandoc (3.10.0) 抽象语法树（AST）+ 内置 Deno (2.9.8) 与 Lua 5.4 过滤器管线 之上，支持同一套 .qmd 源码同时编译输出响应式网站、学术论文 PDF/Typst、Word 与 Reveal.js 幻灯片。",
+    "crumbs": [
+      "00. 概览",
+      "00. 概览与版本档案 (Quarto)"
+    ]
+  },
+  {
+    "objectID": "index.html#精确锁定依赖栈zero-cdn-纯本地闭环",
+    "href": "index.html#精确锁定依赖栈zero-cdn-纯本地闭环",
+    "title": "00. 概览与版本档案 (Quarto)",
+    "section": "精确锁定依赖栈（Zero-CDN 纯本地闭环）",
+    "text": "精确锁定依赖栈（Zero-CDN 纯本地闭环）\n\n\n\n\n\n\n\n\n\n组件角色\n包名 / 内嵌模块\n锁定版本\n核心职责说明\n\n\n\n\n科学出版编排器\nquarto\n1.11.9\n驱动项目级 _quarto.yml、多格式构建缓存、全站交叉引用索引与 search.json 生成\n\n\n底层 AST 编译器\npandoc\n3.10.0\n解析 markdown+alerts 扩展、围栏 Div（:::）、数学公式与 Skylighting 静态词法高亮\n\n\n内置脚本运行时\ndeno\n2.9.8\n驱动项目配置校验、Sass 编译管线（Dart Sass 1.101.0）与静态资产打包\n\n\n双色响应式主题\nbootstrap\n5.3.1\n内置 cosmo（亮色）/ darkly（暗色）双主题切换，覆写 $web-font-path: false 阻断外部字体\n\n\n数学公式引擎\nkatex (Local)\n0.19.1\n通过 html-math-method 指向本地 /vendor/katex/（自动输出深度感知相对路径），零外部 CDN 请求\n\n\n图表渲染引擎\nmermaid (Bundled)\n11.12.0\n原生编译 ```{mermaid} 单元并自动输出本地 site_libs/quarto-diagram/mermaid.min.js",
+    "crumbs": [
+      "00. 概览",
+      "00. 概览与版本档案 (Quarto)"
+    ]
+  },
+  {
+    "objectID": "index.html#母版六大标准章节派生对照.md-.qmd",
+    "href": "index.html#母版六大标准章节派生对照.md-.qmd",
+    "title": "00. 概览与版本档案 (Quarto)",
+    "section": "母版六大标准章节派生对照（.md → .qmd）",
+    "text": "母版六大标准章节派生对照（.md → .qmd）\n\n\n\n章节路径\n测试维度\n母版中立 GFM 语法\nQuarto .qmd 派生改造与核心看点\n\n\n\n\n01-annotations.qmd\n专属标注与元数据\nYAML 头、&gt; [!NOTE]、&lt;details&gt;\nPandoc 围栏 :::{.callout-note} 五类告示框、collapse=\"true\" 折叠属性；开启 from: markdown+alerts 后原生解析 GFM Alerts\n\n\n02-diagrams.qmd\n流程图与时序图\n```mermaid 围栏代码块\n原生可执行风格 ```{mermaid} 单元，支持 %%| label: fig-*、%%| fig-cap: 图注与 @fig-* 编译期交叉引用\n\n\n03-math.qmd\n数学公式排版\n$...$ 与 $$...$$\n学术出版核心长板：块级公式尾缀 {#eq-id} 自动编号、@eq-id 跨段引用 + 本地 KaTeX 0.19.1 渲染\n\n\n04-directory/\n目录结构与路由取舍\n04-directory/index.md + nested/\n文件后缀迁为 .qmd；通过 project.render 精确白名单屏蔽仓库 README.md，保留物理目录与 .html 相对路径资产\n\n\n05-code-blocks.qmd\n高阶代码块与语法高亮\n```ts、```diff、平铺列表\nPandoc Skylighting 静态高亮、filename=\"...\" 文件名栏、#lst-* 代码清单编号、行内悬浮批注（Code Annotations）与 :::{.panel-tabset}",
+    "crumbs": [
+      "00. 概览",
+      "00. 概览与版本档案 (Quarto)"
+    ]
+  },
+  {
+    "objectID": "01-annotations.html",
+    "href": "01-annotations.html",
+    "title": "01. 专属标注与元数据",
+    "section": "",
+    "text": "不同静态网站生成器对“提示框 / 标注（Callouts / Admonitions）”和页面元数据的语法约定存在显著分歧。本文件由标准 GFM 母版派生适配至 Quarto (1.11.9) + Pandoc (3.10.0) 的 .qmd 文档格式。",
+    "crumbs": [
+      "00. 概览",
+      "01. 专属标注与元数据"
+    ]
+  },
+  {
+    "objectID": "01-annotations.html#frontmatter-元数据机制",
+    "href": "01-annotations.html#frontmatter-元数据机制",
+    "title": "01. 专属标注与元数据",
+    "section": "1. Frontmatter 元数据机制",
+    "text": "1. Frontmatter 元数据机制\nQuarto 支持极其丰富的学术与工程级分级元数据合并（_quarto.yml 全局配置 → 目录级 _metadata.yml → 单文件 YAML 头）：\n\n当前页标题与副标题：title: \"01. 专属标注与元数据\"（Quarto 自动将其提升为页面主标题 #title-block-header，因此正文直接从 ## 二级标题起写以避免双重 H1）与 subtitle: \"...\"。\n页面摘要字段：description: \"...\"（同时注入 HTML &lt;meta name=\"description\"&gt; 并参与站内 search.json 全文检索索引）。\n派生观察点：不同于 Astro Starlight 的强 Zod Schema 报错拦截或 Docsify 默认裸露 YAML 文本，Quarto 将未知字段安全挂载至 Pandoc Meta AST 供自定义 Lua Filter 读取，并允许在单页覆写 toc-depth、code-line-numbers 等格式参数。",
+    "crumbs": [
+      "00. 概览",
+      "01. 专属标注与元数据"
+    ]
+  },
+  {
+    "objectID": "01-annotations.html#标准提示语义块quarto-callout-blocks",
+    "href": "01-annotations.html#标准提示语义块quarto-callout-blocks",
+    "title": "01. 专属标注与元数据",
+    "section": "2. 标准提示语义块（Quarto Callout Blocks）",
+    "text": "2. 标准提示语义块（Quarto Callout Blocks）\nQuarto 采用标准 Pandoc 围栏 Div（Fenced Divs）语法 :::{.callout-&lt;type&gt;}，原生内置 note、tip、warning、caution、important 五种语义类型，支持 title=\"...\" 属性或内部二级/三级标题定义自定义标题：\n\n\n\n\n\n\n注记\n\n\n\n默认信息提示块：静态站点对比平台的每个子模块均独立维护 main（源码）与 page（构建产物）双分支，互不污染提交历史。\n\n\n\n\n\n\n\n\n提示性能优化建议（自定义标题语义）\n\n\n\n在派生到三冒号体系时，VitePress / VuePress 写作 ::: tip 性能优化建议，Astro Starlight 写作 :::tip[性能优化建议]，而 Quarto 遵循正统 Pandoc 属性语法写作 :::{.callout-tip title=\"性能优化建议\"}。\n\n\n\n\n\n\n\n\n警告\n\n\n\n版本边界注意：注意区分各派系关键字命名——Quarto 同时区分橙色 callout-caution 与深琥珀色 callout-warning，并提供高优先级红色 callout-important。\n\n\n\n\n\n\n\n\n重要\n\n\n\n不可逆分支覆盖警告：自动化流水线在向 page 分支推送构建产物时会启用 force_orphan: true，切勿在 page 分支直接手工修改代码！\n\n\n\n\n\n\n\n\n外观变体扩展（appearance=\"simple\"）：Quarto Callout 还支持 default、simple（去底色留图标边框）与 minimal 三档紧凑视觉层级，满足高密度技术手册排版需求。",
+    "crumbs": [
+      "00. 概览",
+      "01. 专属标注与元数据"
+    ]
+  },
+  {
+    "objectID": "01-annotations.html#可折叠详情容器collapsetrue-与原生-html-details",
+    "href": "01-annotations.html#可折叠详情容器collapsetrue-与原生-html-details",
+    "title": "01. 专属标注与元数据",
+    "section": "3. 可折叠详情容器（collapse=\"true\" 与原生 HTML <details>）",
+    "text": "3. 可折叠详情容器（collapse=\"true\" 与原生 HTML &lt;details&gt;）\n在 Quarto 中，任意 Callout 容器只需附加 collapse=\"true\" 属性即可编译为基于 Bootstrap Collapse 的无障碍折叠面板；同时 Pandoc raw_html 扩展亦完好保留标准 HTML &lt;details&gt; 标签：\n\n\n\n\n\n\n提示点击展开查看 Quarto 折叠 Callout 源码结构\n\n\n\n\n\n:::{.callout-tip collapse=\"true\" title=\"自定义折叠标题\"}\n折叠容器内支持代码块、列表、表格与数学公式 $f(x) = x^2 + 1$。\n:::\n除了代码块，折叠容器内同样支持列表、表格与数学公式 f(x) = x^2 + 1（外层嵌套三冒号示例时使用四冒号 :::: 定界）。\n\n\n\n\n\n点击展开查看母版原生 HTML &lt;details&gt; 直通表现\n\n&gt; [!TIP]\n&gt; 母版使用纯正 GFM 语法，在 GitHub 仓库网页端可直接原样渲染。\n原生 &lt;details&gt; 与 &lt;summary&gt; 在 Quarto 中无需任何插件即可工作，内部数学公式 f(x) = x^2 + 1 同样可由本地 KaTeX 正常解析。",
+    "crumbs": [
+      "00. 概览",
+      "01. 专属标注与元数据"
+    ]
+  },
+  {
+    "objectID": "01-annotations.html#github-风格引用警报gfm-alerts跨框架直通测试",
+    "href": "01-annotations.html#github-风格引用警报gfm-alerts跨框架直通测试",
+    "title": "01. 专属标注与元数据",
+    "section": "4. GitHub 风格引用警报（GFM Alerts）跨框架直通测试",
+    "text": "4. GitHub 风格引用警报（GFM Alerts）跨框架直通测试\n以下三段保持母版原文一字不改。实测发现：Quarto 1.11.9 默认的 markdown 读取器未开启 alerts，若零配置编译会退化为普通 &lt;blockquote&gt;；但由于内嵌 Pandoc 3.10.0 已原生内置 +alerts 扩展，只需在 _quarto.yml 声明 from: markdown+alerts，下方三段即可零改动解析为语义化 div.note / div.important / div.caution 节点：\n\n\nNote\n\n这是一段标准的 GitHub Flavored Markdown [!NOTE] 警报文本，用于检验各生成器对母版语法的零改造直通能力。\n\n\n\nImportant\n\n跨平台迁移 Markdown 文档时，是否原生兼容 &gt; [!IMPORTANT] 与 &gt; [!WARNING] 直接决定了母版文档的派生改造成本。\n\n\n\nCaution\n\n若目标生成器未内置 GFM Alert 解析器（如 VuePress v1、Starlight 默认配置、Docsify v4 旧插件），上方标记会退化为普通引用块并原样露出 [!CAUTION] 字符串。",
+    "crumbs": [
+      "00. 概览",
+      "01. 专属标注与元数据"
+    ]
+  },
+  {
+    "objectID": "03-math.html",
+    "href": "03-math.html",
+    "title": "03. 数学公式排版",
+    "section": "",
+    "text": "依托 Pandoc 3.10.0 tex_math_dollars 词法解析器与 Quarto 内置的 Crossref 交叉引用引擎，.qmd 文档只需在 $$ 块级公式末尾追加 {#eq-...} 锚点即可自动生成右侧公式序号，并在正文通过 @eq-... 实现编译期强校验跳转；同时通过 html-math-method: { method: katex, url: /vendor/katex/ }（Quarto 按页面深度自动重写为相对路径 ./vendor/katex/）将渲染资产 100% 锁定在本地，杜绝任何外部 CDN 请求。",
+    "crumbs": [
+      "00. 概览",
+      "03. 数学公式排版"
+    ]
+  },
+  {
+    "objectID": "03-math.html#行内公式与中英文混排基线对齐",
+    "href": "03-math.html#行内公式与中英文混排基线对齐",
+    "title": "03. 数学公式排版",
+    "section": "1. 行内公式与中英文混排基线对齐",
+    "text": "1. 行内公式与中英文混排基线对齐\n考察重点：行内公式在中文字号下的缩放比例、上下标是否撑乱行高，以及分数与根号在行内的紧凑度。\n\n质能方程 E = mc^2 与欧拉恒等式 e^{i\\pi} + 1 = 0 嵌入在连续中文段落中的视觉基线表现。\n归并排序的平均时间复杂度为 \\mathcal{O}(n \\log n)，而空间复杂度为 \\Theta(n)；当输入规模满足 n \\ge 2^{16} 时，常数因子差异显著。\n贝叶斯条件概率公式行内排印：P(A \\mid B) = \\frac{P(B \\mid A)\\,P(A)}{P(B)}，以及带根号的欧氏距离 d(\\mathbf{x}, \\mathbf{y}) = \\sqrt{\\sum_{i=1}^{n}(x_i - y_i)^2}。",
+    "crumbs": [
+      "00. 概览",
+      "03. 数学公式排版"
+    ]
+  },
+  {
+    "objectID": "03-math.html#多行等式对齐推导aligned-环境-eq-gaussian-编号",
+    "href": "03-math.html#多行等式对齐推导aligned-环境-eq-gaussian-编号",
+    "title": "03. 数学公式排版",
+    "section": "2. 多行等式对齐推导（aligned 环境 + {#eq-gaussian} 编号）",
+    "text": "2. 多行等式对齐推导（aligned 环境 + {#eq-gaussian} 编号）\n测试 \\begin{aligned} ... \\end{aligned} 多行对齐、积分算子与括号自动缩放 \\left( ... \\right)，并通过 @eq-gaussian 生成可点击的交叉引用（见 式 1）：\n\n\\begin{aligned}\nI^2 &= \\left( \\int_{-\\infty}^{+\\infty} e^{-x^2}\\,\\mathrm{d}x \\right) \\left( \\int_{-\\infty}^{+\\infty} e^{-y^2}\\,\\mathrm{d}y \\right) \\\\\n    &= \\iint_{\\mathbb{R}^2} e^{-(x^2 + y^2)}\\,\\mathrm{d}x\\,\\mathrm{d}y \\\\\n    &= \\int_{0}^{2\\pi} \\int_{0}^{+\\infty} e^{-r^2} r\\,\\mathrm{d}r\\,\\mathrm{d}\\theta \\\\\n    &= 2\\pi \\cdot \\left[ -\\frac{1}{2} e^{-r^2} \\right]_{0}^{+\\infty} = \\pi \\implies I = \\sqrt{\\pi}\n\\end{aligned}\n\\tag{1}",
+    "crumbs": [
+      "00. 概览",
+      "03. 数学公式排版"
+    ]
+  },
+  {
+    "objectID": "03-math.html#矩阵运算与注意力机制bmatrix-环境-双公式锚点",
+    "href": "03-math.html#矩阵运算与注意力机制bmatrix-环境-双公式锚点",
+    "title": "03. 数学公式排版",
+    "section": "3. 矩阵运算与注意力机制（bmatrix 环境 + 双公式锚点）",
+    "text": "3. 矩阵运算与注意力机制（bmatrix 环境 + 双公式锚点）\n测试缩放点积注意力公式（式 2）及雅可比矩阵排版（式 3）：\n\n\\mathrm{Attention}(Q, K, V) = \\mathrm{softmax}\\!\\left(\\frac{QK^\\top}{\\sqrt{d_k}}\\right)V\n\\tag{2}\n\n\\mathbf{J}_{\\mathbf{f}}(\\mathbf{x}) =\n\\begin{bmatrix}\n\\dfrac{\\partial f_1}{\\partial x_1} & \\dfrac{\\partial f_1}{\\partial x_2} & \\cdots & \\dfrac{\\partial f_1}{\\partial x_n} \\\\[6pt]\n\\dfrac{\\partial f_2}{\\partial x_1} & \\dfrac{\\partial f_2}{\\partial x_2} & \\cdots & \\dfrac{\\partial f_2}{\\partial x_n} \\\\[4pt]\n\\vdots & \\vdots & \\ddots & \\vdots \\\\[4pt]\n\\dfrac{\\partial f_m}{\\partial x_1} & \\dfrac{\\partial f_m}{\\partial x_2} & \\cdots & \\dfrac{\\partial f_m}{\\partial x_n}\n\\end{bmatrix}\n\\tag{3}",
+    "crumbs": [
+      "00. 概览",
+      "03. 数学公式排版"
+    ]
+  },
+  {
+    "objectID": "03-math.html#分段函数与优化目标cases-环境-跨公式引用汇总",
+    "href": "03-math.html#分段函数与优化目标cases-环境-跨公式引用汇总",
+    "title": "03. 数学公式排版",
+    "section": "4. 分段函数与优化目标（cases 环境 + 跨公式引用汇总）",
+    "text": "4. 分段函数与优化目标（cases 环境 + 跨公式引用汇总）\n测试 Huber Loss 分段函数（式 4）与花括号对齐——在学术写作中可随时串联引用上文的高斯积分 式 1、注意力权重 式 2 与雅可比矩阵 式 3：\n\n\\mathcal{L}_{\\delta}(y, \\hat{y}) =\n\\begin{cases}\n\\dfrac{1}{2}(y - \\hat{y})^2, & \\text{if } |y - \\hat{y}| \\le \\delta, \\\\[8pt]\n\\delta \\cdot \\left(|y - \\hat{y}| - \\dfrac{1}{2}\\delta\\right), & \\text{otherwise.}\n\\end{cases}\n\\tag{4}",
+    "crumbs": [
+      "00. 概览",
+      "03. 数学公式排版"
+    ]
+  },
+  {
+    "objectID": "03-math.html#字面量美元符号-转义边界测试",
+    "href": "03-math.html#字面量美元符号-转义边界测试",
+    "title": "03. 数学公式排版",
+    "section": "5. 字面量美元符号 \\$ 转义边界测试",
+    "text": "5. 字面量美元符号 \\$ 转义边界测试\n在启用 $...$ 行内数学公式后，同一段落出现两个价格数字（例如基础套餐 $29/月 与专业版 $99/月）时，若未正确转义 \\$ 会把中间的中文误解析为斜体公式；而在反引号代码片段中编写环境变量 $HOME 或 awk '{print $1}' 则应原样保留，无需反斜杠转义。",
+    "crumbs": [
+      "00. 概览",
+      "03. 数学公式排版"
+    ]
+  },
+  {
+    "objectID": "04-directory/nested/01-order-and-url.html",
+    "href": "04-directory/nested/01-order-and-url.html",
+    "title": "嵌套子页 A：排序前缀与 URL 纯净度权衡",
+    "section": "",
+    "text": "在母版目录 docs/04-directory/nested/ 中，文件名使用 01-order-and-url.md 以保证在 Git 与代码编辑器中按阅读先后顺序排列。派生至 Quarto 后，文件保留物理排序前缀 01-order-and-url.qmd，默认输出为平铺 .html 路由（/quarto/04-directory/nested/01-order-and-url.html），且文内相对链接（../index.qmd、./02-sidebar-sync.qmd）在构建期会被 Pandoc 链接解析器自动安全重写为 .html 目标地址并执行断链检查。\n\n返回上级《04. 目录结构与路由取舍》\n下一篇：《嵌套子页 B：多级子目录与侧边栏同步机制》",
+    "crumbs": [
+      "00. 概览",
+      "04. 目录结构与路由取舍",
+      "嵌套子页 A：排序前缀与 URL 纯净度权衡"
+    ]
+  },
+  {
+    "objectID": "05-code-blocks.html",
+    "href": "05-code-blocks.html",
+    "title": "05. 高阶代码块与语法高亮",
+    "section": "",
+    "text": "技术文档中超过 40% 的篇幅由代码块构成，但标准 CommonMark / GitHub Flavored Markdown 仅定义了围栏语言标识（```ts）。派生至 Quarto (1.11.9) + Pandoc (3.10.0) 后，底层由 Haskell 编写的 Skylighting 词法分析器在编译期直出零运行时 JS 的静态语义标签，并原生提供 filename=\"...\" 标题栏、#lst-* 代码清单交叉引用、交互式行内代码批注（Code Annotations）以及 :::{.panel-tabset} 多语言分组。",
+    "crumbs": [
+      "00. 概览",
+      "05. 代码块与 Jupyter 笔记本"
+    ]
+  },
+  {
+    "objectID": "05-code-blocks.html#代码块文件名标题栏与清单交叉引用filename-lst-",
+    "href": "05-code-blocks.html#代码块文件名标题栏与清单交叉引用filename-lst-",
+    "title": "05. 高阶代码块与语法高亮",
+    "section": "1. 代码块文件名标题栏与清单交叉引用（filename + #lst-*）",
+    "text": "1. 代码块文件名标题栏与清单交叉引用（filename + #lst-*）\nQuarto 原生支持在属性花括号中声明 filename=\"scripts/resolve-route.ts\" 生成带图标的文件名标题栏，并可通过 #lst-resolve-route 与 lst-cap 将代码块纳入全站编号清单（如正文中直接引用 列表 1）：\n\n\n\n列表 1: 子站静态路由归一化解析器（resolveRoute / formatDocRoute）\n\n\n\n\nscripts/resolve-route.ts\n\nexport interface RouteContext {\n  basePath: string\n  slug: string\n  cleanUrls: boolean\n}\n\nexport function resolveRoute(ctx: RouteContext): string {\n  return formatDocRoute(ctx)\n}\n\nexport function formatDocRoute(ctx: RouteContext): string {\n  const prefix = ctx.basePath.endsWith('/') ? ctx.basePath : `${ctx.basePath}/`\n  const normalized = ctx.slug.replace(/^\\/+|\\/+$/g, '')\n  if (!normalized || normalized === 'index') return prefix\n  return ctx.cleanUrls ? `${prefix}${normalized}/` : `${prefix}${normalized}.html`\n}",
+    "crumbs": [
+      "00. 概览",
+      "05. 代码块与 Jupyter 笔记本"
+    ]
+  },
+  {
+    "objectID": "05-code-blocks.html#关键行聚焦与交互式代码批注line-highlighting-code-annotations",
+    "href": "05-code-blocks.html#关键行聚焦与交互式代码批注line-highlighting-code-annotations",
+    "title": "05. 高阶代码块与语法高亮",
+    "section": "2. 关键行聚焦与交互式代码批注（Line Highlighting & Code Annotations）",
+    "text": "2. 关键行聚焦与交互式代码批注（Line Highlighting & Code Annotations）\n当需要在长配置中引导读者注意第 3 行与第 7–9 行（如 strictZeroCdn 与 .nojekyll 发布约束）时，Quarto 除了支持基于 Skylighting 行节点的静态高亮背景外，还独创了可读性极佳的 Code Annotations（尾注 &lt;1&gt; / &lt;2&gt; 悬浮气泡批注）——将鼠标悬停在代码右侧圆圈序号上即可弹出结构化原理解释：\n\n\nbench.config.json\n\n{\n  \"id\": \"ssg-benchmark\",\n1  \"routeStyle\": \"html\",\n  \"strictZeroCdn\": true,\n  \"publish\": \".nojekyll\",\n  \"markdown\": {\n2    \"mathEngine\": \"katex\",\n    \"diagramEngine\": \"mermaid\",\n    \"lineHighlight\": true,\n    \"codeTransformers\": [\"diff\", \"focus\"]\n  }\n}\n\n\n1\n\nQuarto Website 默认输出平铺 .html 静态文件，并在发布至 GitHub Pages page 孤儿分支时写入 .nojekyll（nojekyll）以放行下划线开头的 site_libs 资源目录。\n\n2\n\n第 7–9 行核心渲染管线配置：在 strictZeroCdn 约束下锁定本地 KaTeX 与内置 Mermaid 静态资产。",
+    "crumbs": [
+      "00. 概览",
+      "05. 代码块与 Jupyter 笔记本"
+    ]
+  },
+  {
+    "objectID": "05-code-blocks.html#代码增删对比着色skylighting-diff-词法着色",
+    "href": "05-code-blocks.html#代码增删对比着色skylighting-diff-词法着色",
+    "title": "05. 高阶代码块与语法高亮",
+    "section": "3. 代码增删对比着色（Skylighting diff 词法着色）",
+    "text": "3. 代码增删对比着色（Skylighting diff 词法着色）\n标准 GFM 使用独立的 diff 语言标识表达补丁增删；Pandoc Skylighting 内置 diff.xml 语法定义，配合 filename 属性即可在亮暗双主题下输出清晰的文件补丁视图：\n\n\nscripts/mount-subsite.patch\n\n export function mountSubsite(baseDir: string, subPath: string): string | null {\n-  const cleanRel = decodeURIComponent(subPath).replace(/\\.\\./g, '')\n-  return `${baseDir}/${cleanRel}`\n+  const resolvedBase = path.resolve(baseDir)\n+  const target = path.resolve(resolvedBase, decodeURIComponent(subPath).replace(/^\\/+/, ''))\n+  return target.startsWith(`${resolvedBase}${path.sep}`) ? target : null\n }",
+    "crumbs": [
+      "00. 概览",
+      "05. 代码块与 Jupyter 笔记本"
+    ]
+  },
+  {
+    "objectID": "05-code-blocks.html#多语言运行时命令组.panel-tabset",
+    "href": "05-code-blocks.html#多语言运行时命令组.panel-tabset",
+    "title": "05. 高阶代码块与语法高亮",
+    "section": "4. 多语言运行时命令组（:::{.panel-tabset}）",
+    "text": "4. 多语言运行时命令组（:::{.panel-tabset}）\n不同于 MDX 框架必须手写 import { Tabs } from ... 组件，Quarto 原生内置 :::{.panel-tabset group=\"runtime\"} 围栏容器——容器内的所有三级/四级标题会自动转化为无障碍 Bootstrap Tabs，且声明相同 group 属性的标签组可在全站跨页面记忆用户的语言偏好：\n\nNode.js (package.json)Deno 2 (deno.json)Python (requirements.txt)Ruby (Gemfile)Quarto CLI (_quarto.yml)\n\n\nnpm ci && npm run build\n\n\ndeno task build\n\n\npip install -r requirements.txt && sphinx-build -b dirhtml . _build/dirhtml\n\n\nbundle install && bundle exec jekyll build\n\n\nquarto render && touch _site/.nojekyll",
+    "crumbs": [
+      "00. 概览",
+      "05. 代码块与 Jupyter 笔记本"
+    ]
+  },
+  {
+    "objectID": "05-code-blocks.html#quarto-科研出版特色原生-.ipynb-挂载与-b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c20656d626564203e7d7d-跨文档单元格引用",
+    "href": "05-code-blocks.html#quarto-科研出版特色原生-.ipynb-挂载与-b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c20656d626564203e7d7d-跨文档单元格引用",
+    "title": "05. 高阶代码块与语法高亮",
+    "section": "5. Quarto 科研出版特色：原生 .ipynb 挂载与 {{< embed >}} 跨文档单元格引用",
+    "text": "5. Quarto 科研出版特色：原生 .ipynb 挂载与 {{&lt; embed &gt;}} 跨文档单元格引用\n与 Jupyter Book v2 的 :::{embed} 遥相呼应，Quarto 原生无需启动内核即可直接渲染保存有 outputs 的 gaussian-lab.ipynb 完整笔记本章节，并内置 {{&lt; embed path.ipynb#label echo=true &gt;}} 短代码，将指定计算单元的代码折叠框（code-fold: true）、DataFrame 误差收敛表与内联 &lt;svg&gt; 高斯曲线直接编排进 .qmd 学术手稿：\n\n\n\n代码\nimport math\nfrom IPython.display import HTML, display\n\nexact = math.sqrt(math.pi)\na, b = -4.0, 4.0\nrows = []\nfor n in (8, 12, 16, 32):\n    dx = (b - a) / n\n    approx = sum(math.exp(-((a + (i + 0.5) * dx) ** 2)) * dx for i in range(n))\n    rows.append((n, dx, approx, abs(approx - exact)))\n\nprint(f'Exact Gaussian integral sqrt(pi) = {exact:.10f}')\ndisplay(HTML(render_quadrature_table(rows)))\n\n\nExact Gaussian integral sqrt(pi) = 1.7724538509\n\n\n\n\n表 1: 中点黎曼和逼近高斯积分 ∫_{-4}^{4} exp(-x^2) dx 的超指数收敛实测表\n\n\n\n\n\n\n\n网格步数 N\n步长 Δx\n中点黎曼积分近似值\n绝对误差 |I_N - √π|\n\n\n\n\n8\n1.0000\n1.7722704938\n1.83e-04\n\n\n12\n0.6667\n1.7724538408\n1.02e-08\n\n\n16\n0.5000\n1.7724538364\n1.45e-08\n\n\n32\n0.2500\n1.7724538278\n2.31e-08\n\n\n\n\n\n\n\n\n\n资源: Jupyter 计算笔记本实测：高斯积分收敛性与矢量绘图 (`gaussian-lab.ipynb`)\n\n\nimport math\nfrom IPython.display import SVG, display\n\nxs = [-3.2 + 6.4 * i / 128 for i in range(129)]\nys = [math.exp(-(x * x)) for x in xs]\ndisplay(SVG(render_gaussian_svg(xs, ys)))\n\n\n\n\n\n\n\n图 1: 高斯核函数 f(x) = exp(-x^2) 曲线与 √π 积分面积内联 SVG 渲染输出",
+    "crumbs": [
+      "00. 概览",
+      "05. 代码块与 Jupyter 笔记本"
+    ]
+  },
+  {
+    "objectID": "05-code-blocks.html#五大底层高亮引擎能力对照小结",
+    "href": "05-code-blocks.html#五大底层高亮引擎能力对照小结",
+    "title": "05. 高阶代码块与语法高亮",
+    "section": "6. 五大底层高亮引擎能力对照小结",
+    "text": "6. 五大底层高亮引擎能力对照小结\n\n\n\n\n\n\n\n\n\n\n高亮引擎代表\n典型采用框架\n构建期零运行时 JS\n原生行号 / 行高亮\n保留词法着色的 Diff\n\n\n\n\nShiki / Expressive Code\nVitePress、Starlight、Fumadocs、Nextra、Rspress、Nuxt、Quartz\n✅ 纯静态内联样式\n✅ {1,3-5} / [!code highlight]\n✅ // [!code ++]\n\n\nSkylighting (KDE XML)\nQuarto、Pandoc 学术出版栈\n✅ Haskell 编译期直出\n✅ code-line-numbers + 原生 &lt;1&gt; 悬浮批注\n⚠️ 标准 diff 块红绿\n\n\nPrism.js\nDocusaurus、VuePress、Eleventy (plugin)、Gatsby\n✅ 静态 Token 类名\n✅ {1,3-5} / 魔法注释\n⚠️ 需配 diff-highlight 插件\n\n\nPygments / Rouge\nMkDocs Material、Sphinx、Pelican、Jekyll\n✅ Python/Ruby 编译直出\n✅ hl_lines / emphasize-lines\n⚠️ 仅标准 diff 块红绿\n\n\nChroma / Giallo / hljs\nHugo (Go Chroma)、Zola (Rust Giallo)、mdBook (hljs)\n✅ (mdBook 为客户端 hljs)\n✅ Hugo/Zola 原生 hl_lines\n⚠️ 仅标准 diff 块红绿",
+    "crumbs": [
+      "00. 概览",
+      "05. 代码块与 Jupyter 笔记本"
+    ]
+  }
+]
